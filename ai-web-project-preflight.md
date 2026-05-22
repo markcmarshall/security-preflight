@@ -243,34 +243,6 @@ Before I implement, please approve or revise:
 Reply with "approved" when the plan is ready to execute.
 ```
 
-## Case Study: Wear The Singularity
-
-Problem observed:
-
-75% of the way into a design review workflow, the project needed Mantine on top
-of Next.js. Because the UI library decision was made late, adopting Mantine
-became a significant refactor instead of a foundation choice.
-
-Framework lesson:
-
-Choose the UI system before building user-facing screens.
-
-Questions that should have been asked up front:
-
-- Is this a dense workflow tool or a bespoke visual experience?
-- Will reviewers need tables, filters, comments, approvals, modals, drawers,
-  notifications, forms, uploads, and status indicators?
-- Is speed of implementation more important than full visual control?
-- Should a mature component library be part of the foundation?
-- Which library best matches the expected workflow patterns?
-- How costly would it be to change UI systems after core screens exist?
-
-Resulting principle:
-
-If the product contains forms, review states, comments, approvals, uploads,
-tables, filters, modals, drawers, or notifications, decide on the UI library
-before implementation begins.
-
 ## First Principles
 
 1. Decide the expensive things first.
