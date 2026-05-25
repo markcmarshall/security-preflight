@@ -107,7 +107,7 @@ Use this decision tree.
 ### 1. What are you building?
 
 If you are building something mainly used by your team or inside a company, use
-[prompts/preflight/internal-web-project.md](/Users/mark/Documents/How%20to%20Build/prompts/preflight/internal-web-project.md).
+[prompts/preflight/internal-web-preflight.md](/Users/mark/Documents/How%20to%20Build/prompts/preflight/internal-web-preflight.md).
 
 Examples:
 
@@ -119,7 +119,7 @@ Examples:
 - Reporting interface
 
 If you are building something used by customers, visitors, or the public, use
-[prompts/preflight/external-web-project.md](/Users/mark/Documents/How%20to%20Build/prompts/preflight/external-web-project.md).
+[prompts/preflight/external-web-preflight.md](/Users/mark/Documents/How%20to%20Build/prompts/preflight/external-web-preflight.md).
 
 Examples:
 
@@ -168,8 +168,8 @@ enough to be usable.
 ```text
 prompts/
   preflight/
-    internal-web-project.md
-    external-web-project.md
+    internal-web-preflight.md
+    external-web-preflight.md
   reviews/
     architecture-review.md
     security-review.md
