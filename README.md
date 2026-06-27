@@ -2,8 +2,10 @@
 
 Launch with a plan, not a breach.
 
-Prompt resources for frontloading security, architecture, and product
-decisions before AI-assisted implementation starts.
+Prompt resources for frontloading security, architecture, data model, and
+product decisions before AI-assisted implementation starts.
+
+> Open resource from [Inference Security](https://inferencesecurity.ai) — AI security for teams building with AI.
 
 Frontload the decisions that are expensive to reverse later. Do not ask the
 agent to write code first. Ask it to clarify the product, trust boundaries,
@@ -41,7 +43,8 @@ Then do the following:
 4. Produce the plan in a durable format.
 5. Tell me to run an architecture review on that plan.
 6. Tell me to run a security review on that plan.
-7. Do not start implementation until I explicitly approve the reviewed plan.
+7. Tell me to run a data model review on that plan.
+8. Do not start implementation until I explicitly approve the reviewed plan.
 
 Be skeptical of ambiguity. If a vague answer could cause expensive rework,
 security issues, or a weak foundation later, ask follow-up questions instead of
@@ -69,8 +72,8 @@ This prompt tells the agent to:
 4. Produce a durable pre-build plan.
    It turns the conversation into a plan you can review and reuse.
 
-5. Route you into architecture review and security review.
-   It stops after planning and directs you into the next two review steps.
+5. Route you into architecture, security, and data model review.
+   It stops after planning and directs you into the next three review steps.
 
 6. Wait for explicit approval before coding.
    It does not start building until the reviewed plan is approved.
@@ -95,8 +98,9 @@ After the prompt produces a plan:
 
 1. Run the architecture review on that plan.
 2. Run the security review on that plan.
-3. Revise the plan until both reviews say it is ready.
-4. Only then ask the agent to implement.
+3. Run the data model review on that plan.
+4. Revise the plan until all three reviews say it is ready.
+5. Only then ask the agent to implement.
 
 If you do not want to use the meta-prompt, use the decision tree below.
 
@@ -107,7 +111,7 @@ Use this decision tree.
 ### 1. What are you building?
 
 If you are building something mainly used by your team or inside a company, use
-[prompts/preflight/internal-web-preflight.md](/Users/mark/Documents/How%20to%20Build/prompts/preflight/internal-web-preflight.md).
+[prompts/preflight/internal-web-preflight.md](prompts/preflight/internal-web-preflight.md).
 
 Examples:
 
@@ -119,7 +123,7 @@ Examples:
 - Reporting interface
 
 If you are building something used by customers, visitors, or the public, use
-[prompts/preflight/external-web-preflight.md](/Users/mark/Documents/How%20to%20Build/prompts/preflight/external-web-preflight.md).
+[prompts/preflight/external-web-preflight.md](prompts/preflight/external-web-preflight.md).
 
 Examples:
 
@@ -138,8 +142,9 @@ If no:
 
 If yes:
 
-- Run [prompts/reviews/architecture-review.md](/Users/mark/Documents/How%20to%20Build/prompts/reviews/architecture-review.md)
-- Then run [prompts/reviews/security-review.md](/Users/mark/Documents/How%20to%20Build/prompts/reviews/security-review.md)
+- Run [prompts/reviews/architecture-review.md](prompts/reviews/architecture-review.md)
+- Then run [prompts/reviews/security-review.md](prompts/reviews/security-review.md)
+- Then run [prompts/reviews/data-model-review.md](prompts/reviews/data-model-review.md)
 
 ### 3. When should you ask the agent to code?
 
@@ -148,20 +153,22 @@ Only after:
 - The preflight prompt has produced a clear plan
 - The architecture review has identified and resolved major issues
 - The security review has identified and resolved major issues
+- The data model review has identified and resolved major issues
 - You explicitly approve the revised plan
 
 This is the `go / no-go` point for implementation.
 
-## Why Architecture And Security Are Separate
+## Why Architecture, Security, And Data Model Are Separate
 
-They are tightly connected, but they are not the same thing.
+They are related, but they are not the same thing.
 
 - Architecture decides system shape, boundaries, data flow, and change cost.
 - Security stress-tests those decisions against misuse, compromise, abuse, and
   operational failure.
+- Data model review surfaces missing entities, wrong cardinalities, undefined
+  lifecycle states, and schema decisions that are expensive to reverse.
 
-Most teams benefit from both lenses. Splitting them keeps each prompt focused
-enough to be usable.
+Splitting them keeps each prompt focused enough to be usable.
 
 ## Repo Structure
 
@@ -173,12 +180,13 @@ prompts/
   reviews/
     architecture-review.md
     security-review.md
+    data-model-review.md
 ```
 
 ## Repo Thesis
 
-This repo is for frontloading security-critical decisions in AI-assisted web
-product development before implementation starts.
+This repo is for frontloading the decisions that are expensive to reverse in
+AI-assisted web product development before implementation starts.
 
 More specifically:
 
@@ -203,16 +211,17 @@ The core value proposition is narrow on purpose:
 
 - help people ask better questions before building
 - make security-critical decisions explicit early
-- route projects through security and architecture review before code
+- route projects through review before code
 
 ## Scope Boundaries
 
-Right now, the center of gravity is:
+The center of gravity is:
 
 - internal web products
 - external-facing web products
-- security review before implementation
 - architecture review before implementation
+- security review before implementation
+- data model review before implementation
 
 A new prompt should be added only if it strengthens that core.
 
@@ -237,12 +246,3 @@ Every prompt in this repo should:
 - Focus on expensive-to-reverse decisions
 - Produce durable artifacts, not a one-off chat answer
 - End with a clear approval gate before implementation
-
-## Next Additions
-
-Likely future prompts:
-
-- `data-model-review.md`
-- `launch-readiness-review.md`
-- `operations-review.md`
-- `ai-feature-review.md`
